@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digitalna pozivnica — Sanja &amp; Filip</title>
+
+  <!-- PREVIEW / SHARE (zamijeni URL-ove nakon deploya na svoj domen) -->
+  <meta property="og:title" content="Sanja &amp; Filip — Pozivnica" />
+  <meta property="og:description" content="Vidimo se 19.10.2025! Molimo potvrdite dolazak." />
+  <meta property="og:type" content="website" />
+  <!-- ⬇️ nakon što dobiješ link (npr. https://sanja-i-filip.netlify.app), zamijeni oba ispod -->
+  <meta property="og:url" content="https://tvoj-domen.netlify.app" />
+  <meta property="og:image" content="https://tvoj-domen.netlify.app/assets/social.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Ikonice (stavi fajlove u /assets/) -->
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+
+  <!-- cache-buster da pokupi novi style.css -->
+  <link rel="stylesheet" href="style.css?v=clean-rsvp1" />
+</head>
+<body>
+  <main class="page">
+    <!-- Muzika (više formata; autoplay + loop) -->
+    <audio id="bgmusic" autoplay preload="auto" loop>
+      <source src="assets/music.m4a" type="audio/mp4" />
+      <source src="assets/music.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- 1) HERO FOTO -->
+    <section class="blok hero">
+      <img src="assets/01.png" alt="Sanja &amp; Filip" class="hero-img"/>
+    </section>
+
+    <!-- 2) IMENA -->
+    <section class="blok names">
+      <img src="assets/02.png" alt="Sanja &amp; Filip" class="names-img"/>
+    </section>
+
+    <!-- 2b) MUZIČKA TRAKA -->
+    <section class="blok music">
+      <div class="music-banner">
+        <img src="assets/03.png" alt="Muzika" class="banner-img"/>
+        <button id="music-toggle" class="music-toggle" aria-label="Pusti/Pauziraj">❚❚</button>
+      </div>
+    </section>
+
+    <!-- 3) POZVANI STE -->
+    <section class="blok pozvani">
+      <img src="assets/04.png" alt="Pozvani ste — tekst" class="pozvani-img"/>
+    </section>
+
+    <!-- 4) ODBROJAVANJE -->
+    <section class="blok countdown-venci" aria-label="Odbrojavanje do događaja">
+      <div class="venci">
+        <img src="assets/05.png" alt="" class="venci-img"/>
+        <div class="cd cd1"><span id="cd-dani">00</span></div>
+        <div class="cd cd2"><span id="cd-sati">00</span></div>
+        <div class="cd cd3"><span id="cd-min">00</span></div>
+        <div class="cd cd4"><span id="cd-sec">00</span></div>
+      </div>
+    </section>
+
+    <!-- 5) SAVE THE DATE -->
+    <section class="blok save">
+      <div class="save-wrap">
+        <img src="assets/06.png" alt="Save the date" class="save-img"/>
+      </div>
+    </section>
+
+    <!-- 6) LOKACIJA (naslov) -->
+    <section class="blok sek-lokacija-naslov">
+      <img class="lokacija-naslov" src="assets/07.png" alt="Lokacija: Imanje Knjaz" />
+    </section>
+
+    <!-- 6b) MAPA -->
+    <section class="blok sek-mapa">
+      <a class="mapa-link" href="https://www.google.com/maps/search/?api=1&query=Imanje%20Knjaz%20Mareza%20Podgorica" target="_blank" rel="noopener">
+        <img class="mapa-slika" src="assets/08.png" alt="Klik za mapu (Imanje Knjaz)" />
+      </a>
+    </section>
+
+    <!-- 7) RSVP — 09.png; klik-krugovi na slici; ispod ime + „Potvrdi” -->
+    <section class="blok blok-rsvp">
+      <form id="rsvp-form" class="rsvp-form" onsubmit="return false;">
+        <div class="rsvp-card">
+          <img src="assets/09.png" alt="Potvrdi prisustvo" class="rsvp-bg" />
+
+          <!-- klik-kružići tačno preko kružića na PNG-u -->
+          <label class="dot da" title="Da">
+            <input type="radio" name="dolazim" value="Da" required />
+            <span class="mark"></span>
+          </label>
+          <label class="dot ne" title="Ne">
+            <input type="radio" name="dolazim" value="Ne" required />
+            <span class="mark"></span>
+          </label>
+        </div>
+
+        <input id="ime" name="ime" class="ime-below" type="text" placeholder="ime i prezime" required />
+        <button id="posalji" class="btn btn-plava" type="submit">Potvrdi</button>
+      </form>
+    </section>
+
+    <!-- 11) SLIKA 11 (iznad footera) + 10) FOOTER -->
+    <div class="tail">
+      <section class="blok sek-11">
+        <div class="slika11-wrap">
+          <img class="slika11" src="assets/11.png" alt="Dodatna slika" />
+        </div>
+      </section>
+
+      <footer class="blok blok-footer">
+        <img class="footer-logo" src="assets/10.png" alt="dizza.design" />
+      </footer>
+    </div>
+  </main>
+
+  <!-- cache-buster za JS po želji promijeni (npr. v=sheet-only) -->
+  <script src="script.js?v=hotfix-zoom18"></script>
+</body>
+</html>

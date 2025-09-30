@@ -1,0 +1,376 @@
+:root{
+  --page-h: 820mm;
+
+  --k_up: 1.18;
+  --k_space: 0.86;
+
+  /* MANJE RAZMAKA (globalno) */
+  --page-gap:        calc(2.0mm * var(--k_space));
+  --page-pad-top:    calc(2.0mm * var(--k_space));
+  --page-pad-bottom: calc(4.0mm * var(--k_space));
+
+  /* OFFSETS (desktop) */
+  --offset-hero:               calc(  0mm  * var(--k_up));
+  --offset-names:              calc(-110mm * var(--k_up));
+  --offset-music:              calc(-150mm * var(--k_up));
+  --offset-pozvani:            calc(-155mm * var(--k_up));
+  --offset-venci:              calc(-150mm * var(--k_up));
+  --offset-save:               calc(-113mm * var(--k_up));
+  --offset-lokacija-naslov:    calc(-135mm * var(--k_up));
+  --offset-mapa:               calc(-165mm * var(--k_up));
+
+  --media-w-mm: 180mm;
+  --media-w-pct: 90%;
+  --music-toggle-x: 52%;
+  --music-toggle-y: 52%;
+
+  /* RSVP (smanjen gap) */
+  --offset-rsvp:   calc(-130mm * var(--k_space));
+  --rsvp-card-w:   min(210mm, 100%);
+  --rsvp-gap:      calc(2.0mm * var(--k_space));
+
+  /* Klik-krugovi (desktop default) */
+  --da-x: 15%;  --da-y: 32%;
+  --ne-x: 75%;  --ne-y: 32%;
+
+  /* Kružići */
+  --dot-d:     clamp(18px, 2.2vw, 7mm);
+  --mark-size: 44%;
+
+  /* Polje/dugme */
+  --ime-h:       11mm;
+  --btn-pad-v:    3mm;
+  --btn-pad-h:   10mm;
+
+  /* Rep */
+  --tail-gap:    0.4mm;
+
+  --page-scale: 1;
+}
+
+/* RESET + osnove */
+*{ box-sizing:border-box; }
+html,body{
+  margin:0; padding:0; background:#fff; color:#0d1021;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,ui-sans-serif,sans-serif;
+}
+img{ display:block; max-width:100%; height:auto; }
+
+/* PRINT */
+@page{ size: 210mm var(--page-h); margin: 0; }
+
+/* KADAR STRANICE */
+.page{
+  width:210mm;
+  height: var(--page-h);
+  min-height: 0 !important;
+  margin:0 auto; position:relative;
+
+  display:flex; flex-direction:column; align-items:center;
+  gap: var(--page-gap);
+  padding: var(--page-pad-top) 8mm var(--page-pad-bottom);
+
+  overflow: hidden;
+  transform-origin: top center;
+  transform: scale(var(--page-scale));
+}
+
+.blok{ width:100%; display:grid; place-items:center; }
+
+/* Foto + imena */
+.hero{ margin-top: var(--offset-hero); }
+.hero-img{ width:min(186mm,100%); border-radius:6px; }
+.names{ margin-top: var(--offset-names); }
+.names-img{ width:min(180mm,92%); }
+
+/* Muzička traka */
+.music{ margin-top: var(--offset-music); }
+.music-banner{
+  position:relative;
+  width: min(var(--media-w-mm), var(--media-w-pct));
+}
+.banner-img{ width:100%; }
+.music-toggle{
+  position:absolute; left:var(--music-toggle-x,50%); top:var(--music-toggle-y,50%);
+  transform:translate(-50%,-50%); width:14mm; height:14mm;
+  display:grid; place-items:center; border:none; background:transparent;
+  font-size:clamp(18px,5vw,11mm); line-height:1; color:#1d2447; cursor:pointer; padding:0;
+}
+.music-toggle:active{ transform:translate(-50%,-50%) scale(0.98); }
+
+/* Ostalo */
+.pozvani{ margin-top: var(--offset-pozvani); }
+.pozvani-img{ width:min(170mm,92%); }
+
+.countdown-venci{ margin-top: var(--offset-venci); }
+.venci{ position:relative; width:min(165mm,89%); }
+.venci-img{ width:100%; }
+.cd{ position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center; }
+.cd span{ font-size:clamp(16px, 5.4vw, 10mm); font-weight:300; color:#5E6FB0; line-height:1; }
+.cd1{ left:13.7%; top:48.5%; } .cd2{ left:38.4%; top:48.5%; }
+.cd3{ left:62.8%; top:48.2%; } .cd4{ left:86.3%; top:48.5%; }
+
+.save{ margin-top: var(--offset-save); }
+.save-wrap{ position:relative; width:min(210mm,100%); }
+.save-img{ width:100%; }
+
+.sek-lokacija-naslov{ margin-top: var(--offset-lokacija-naslov); }
+.lokacija-naslov{ width: min(100%,200mm); }
+
+.sek-mapa{ margin-top: var(--offset-mapa); }
+.mapa-slika{ width: min(100%,194mm); transition: transform .2s ease; }
+.mapa-link:hover .mapa-slika{ transform: scale(1.01); }
+
+/* RSVP (slika + klik-krugovi; ispod input + dugme) */
+.blok-rsvp{
+  margin-top: var(--offset-rsvp);
+  width: 100%;
+  display:grid; justify-items:center; gap: var(--rsvp-gap);
+}
+.rsvp-form{
+  display:grid; justify-items:center; gap: var(--rsvp-gap);
+  width: var(--rsvp-card-w);
+}
+.rsvp-card{
+  position:relative;
+  width: 100%;
+}
+.rsvp-bg{
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events:none; /* slika ne blokira klik */
+}
+
+/* Klik-krugovi */
+.dot{
+  position:absolute; transform:translate(-50%,-50%);
+  width: var(--dot-d); height: var(--dot-d);
+  cursor:pointer; display:grid; place-items:center;
+  box-sizing: border-box;
+  border: 2px solid #000;
+  border-radius: 50%;
+  background: transparent;
+  z-index:2;
+}
+.dot input{ position:absolute; inset:0; opacity:0; cursor:pointer; }
+.dot .mark{ pointer-events:none; width:100%; height:100%; display:grid; place-items:center; }
+.dot .mark::after{
+  content:""; width: var(--mark-size); height: var(--mark-size);
+  border-radius:50%; transform:scale(0);
+  background:#0d2247; box-shadow:0 0 0 3px rgba(13,34,71,.08);
+  transition: transform .15s ease;
+}
+.dot input:checked + .mark::after{ transform:scale(1); }
+
+/* POZICIJE */
+.dot.da{ left: var(--da-x); top: var(--da-y); }
+.dot.ne{ left: var(--ne-x); top: var(--ne-y); }
+
+/* Polje ispod slike + dugme */
+.ime-below{
+  width: 100%;
+  height: var(--ime-h);
+  border:1px solid #c7cdd8; border-radius:40px;
+  background:rgba(255,255,255,0.92);
+  padding: 0 12mm;
+  font-size:clamp(13px,3.2vw,17px); outline:none;
+}
+.ime-below::placeholder{ color:#8c95ab; }
+
+.btn{
+  border:1px solid transparent; border-radius:40px;
+  padding: var(--btn-pad-v) var(--btn-pad-h);
+  font-weight:500; cursor:pointer; letter-spacing:.3px;
+}
+.btn-plava{ background:#eaf1ff; color:#0d2247; border-color:#c6d6ff; }
+.btn-plava:hover{ filter:brightness(.98); }
+
+/* REP KRAJA */
+.tail{
+  width:100%;
+  display:flex; flex-direction:column;
+  gap: var(--tail-gap);
+  margin-top:auto; flex: 0 0 auto;
+}
+.sek-11, .blok-footer{ flex: 0 0 auto; }
+.sek-11{ margin-top: 0; }
+.slika11-wrap{ position: relative; width: min(210mm, 100%); }
+.slika11{ width: 100%; }
+
+.blok-footer{
+  margin-top: 0 !important;
+  margin-left: -8mm; margin-right: -8mm;
+  width: calc(100% + 16mm);
+  margin-bottom: calc(-1 * var(--page-pad-bottom));
+  padding: 0;
+}
+.footer-logo{ width:100%; opacity:.9; }
+
+/* Print */
+@media print{
+  .page{
+    height: var(--page-h) !important;
+    min-height: var(--page-h) !important;
+    overflow: hidden !important;
+    transform: scale(var(--page-scale)) !important;
+  }
+}
+
+/* DESKTOP fino podešavanje (samo razmaci) */
+@media (min-width:801px){
+  .rsvp-form{ row-gap: 1.5mm; }
+  .rsvp-card{ margin-bottom: -1mm; }
+  #rsvp-form .ime-below{ margin-top: -0.5mm; }
+  #rsvp-form #posalji{  margin-top: -0.5mm; }
+}
+
+/* MOBILE — samo manji razmaci (osnovno) */
+@media (max-width:800px){
+  .page{ padding: 4.5vw 4vw 6.5vw; gap: 3vw; }
+  .rsvp-form{ row-gap: 6px !important; }
+}
+
+/* NO-CROP za ekran */
+@media screen{
+  .page{
+    height: auto !important;
+    min-height: var(--page-h);
+    overflow: visible !important;
+    transform: none !important;
+  }
+  .tail, .sek-11, .blok-footer{ flex: 0 0 auto !important; }
+}
+
+/* =========================================================
+   MOBILE FIX — POMJERI GORE input/dugme/11/10 BEZ RAZVLAČENJA
+   (OVO DRŽI NA SAMOM KRAJU DA POBIJEDI SVE OSTALO)
+   ========================================================= */
+@media (max-width:800px){
+
+  /* Grid ne rasteže redove */
+  #rsvp-form{
+    row-gap: 2px !important;
+    grid-auto-rows: min-content !important;
+    align-items: start !important;
+  }
+
+  /* Smanji luft između slike 09 i forme */
+  .rsvp-card{ margin-bottom: -32px !important; } /* povećaj minus za još bliže */
+
+  /* INPUT — stvarno gore, a da se red ne razvlači */
+  #rsvp-form .ime-below{
+    position: relative !important;
+    margin: 0 !important;
+    top: -60px !important;                 /* PODESI: veći minus = više gore */
+    transform: none !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    height: auto !important; min-height: 0 !important;
+    line-height: 1.1 !important;
+    padding: 8px 14px !important;
+    align-self: start !important;
+    width: 100% !important;
+    z-index: 3;
+  }
+
+  /* DUGME — malo manje gore nego input (da bude odmah ispod) */
+  #rsvp-form #posalji{
+    position: relative !important;
+    margin: 0 !important;
+    top: -52px !important;                 /* ~8px manje od inputa */
+    transform: none !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important; min-height: 0 !important;
+    line-height: 1.1 !important;
+    padding: 8px 14px !important;
+    align-self: start !important;
+    width: 100% !important;
+    z-index: 3;
+  }
+
+  /* Podigni 11 i 10 */
+  .sek-11{
+    position: relative !important;
+    top: -80px !important;                 /* PODESI po želji */
+    margin-top: 0 !important;
+  }
+  .blok-footer{
+    position: relative !important;
+    top: -70px !important;
+    margin-top: 0 !important;
+  }
+
+  /* Ako želiš SVE JOŠ ZBIJENIJE, smanji globalni gap */
+  .page{ gap: 2vw !important; }
+}
+/* ===== MOBILE ULTRA LIFT (SAM KRAJ FAJLA) ===== */
+@media (max-width:800px){
+
+  /* zbij formu maksimalno */
+  #rsvp-form{
+    row-gap: 0 !important;
+    grid-auto-rows: min-content !important;
+    align-items: start !important;
+  }
+
+  /* sliku 09 "zalijepi" uz formu */
+  .rsvp-card{
+    margin-bottom: -120px !important; /* VEOMA blizu */
+  }
+
+  /* INPUT — mnogo gore */
+  #rsvp-form .ime-below{
+    position: relative !important;
+    top: -190px !important;            /* POVEĆAJ (više minusa) ako želiš još gore */
+    margin: 0 !important;
+    transform: none !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    height: auto !important; min-height: 0 !important;
+    line-height: 1.1 !important;
+    padding: 10px 16px !important;
+    width: 100% !important;
+    z-index: 3;
+  }
+
+  /* DUGME — odmah ispod inputa (malo manje gore) */
+  #rsvp-form #posalji{
+    position: relative !important;
+    top: -170px !important;            /* ~10–16px manje od inputa */
+    margin: 0 !important;
+    transform: none !important;
+
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: auto !important; min-height: 0 !important;
+    line-height: 1.1 !important;
+    padding: 10px 16px !important;
+    width: 100% !important;
+    z-index: 3;
+  }
+
+  /* SLIKA 11 — dosta gore */
+  .sek-11{
+    position: relative !important;
+    top: -270px !important;            /* povećaj po potrebi */
+    margin-top: 0 !important;
+  }
+
+  /* FOOTER (slika 10) — odmah iza 11 */
+  .blok-footer{
+    position: relative !important;
+    top: -250px !important;
+    margin-top: 0 !important;
+  }
+
+  /* još zbij sekcije globalno */
+  .page{ gap: 1.2vw !important; padding-bottom: 2vw !important; }
+}
+/* ===== /MOBILE ULTRA LIFT ===== */
